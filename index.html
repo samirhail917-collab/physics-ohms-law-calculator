@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics Ohm's Law Calculator</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#fff7e8;color:#2b2110;margin:0;padding:32px}main{max-width:720px;margin:auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 30px #0002}label{display:block;margin:16px 0 6px;font-weight:650}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #d8c49a;width:100%;box-sizing:border-box}button{background:#d97706;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}#out{background:#fff1d6;padding:16px;border-radius:12px;margin-top:20px;line-height:1.6}</style></head>
+<body><main><h1>🔌 Physics Ohm's Law Calculator</h1>
+<p>Find current and electrical power from voltage and resistance. A quick study aid for physics students.</p>
+<label for="v">Voltage (volts, V)</label><input id="v" type="number" step="any" value="12">
+<label for="r">Resistance (ohms, Ω)</label><input id="r" type="number" step="any" value="4">
+<button id="go">Calculate</button><div id="out" aria-live="polite"></div>
+<p><strong>Formulae:</strong> current I = V ÷ R and power P = V × I.</p></main>
+<script>
+const out=document.getElementById('out');
+function calc(){const v=Number(document.getElementById('v').value);const r=Number(document.getElementById('r').value);
+if(!Number.isFinite(v)||!(r>0)){out.textContent='Please enter a voltage and a resistance above 0.';return;}
+const i=v/r;const p=v*i;
+out.innerHTML='<strong>Working:</strong> I = '+v+' ÷ '+r+' = '+i.toPrecision(6)+' A<br><strong>Power:</strong> P = '+v+' × '+i.toPrecision(6)+' = '+p.toPrecision(6)+' W';}
+document.getElementById('go').addEventListener('click',calc);calc();
+</script></body></html>
